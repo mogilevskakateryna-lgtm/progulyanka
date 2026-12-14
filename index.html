@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Спокійна прогулянка · навчальна платформа</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#FBF6F0; --sand:#F1EADF; --ink:#2A211C; --muted:#665850; --line:#E6DACF;
+  --rose:#3F6B4E; --rose-soft:#E2ECE3; --pink:#F2C14E; --olive:#3F6B4E; --olive-soft:#EEF0E4;
+  --brown:#22302A; --brown-2:#2F4038; --cream:#DCE3DA;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 var(--font)}
+.page{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(30px,6vw,42px);line-height:1}
+h2{font-size:clamp(26px,5vw,32px);line-height:1.05}
+h3{font-size:18px;line-height:1.3;font-weight:800}
+a{color:var(--rose)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.stack{display:flex;flex-direction:column}
+.pill{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--sand);color:var(--brown)}
+.ph{background:repeating-linear-gradient(-45deg,#fff8,#fff8 6px,transparent 6px,transparent 12px);outline:1.5px dashed var(--pink);outline-offset:-1.5px}
+.todo{font-size:12px;color:var(--rose);font-weight:700}
+
+/* шапка */
+.hero{padding-block:24px 30px;gap:16px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.h1-accent{display:inline-block;margin-top:8px;background:var(--pink);color:var(--ink);padding:2px 10px 4px;border-radius:12px;font-size:.82em}
+.hello{background:#fff;border-radius:22px;padding:18px 20px;gap:12px;box-shadow:0 8px 28px rgba(64,52,36,.08)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{background:var(--sand);border-radius:16px;padding:12px;font-size:13px;line-height:1.35}
+.steps b{display:block;font-size:22px;font-weight:900;color:var(--olive);line-height:1.1;margin-bottom:4px}
+.x-progress{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}
+.bar{flex:1;height:10px;background:var(--sand);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--olive);border-radius:99px;transition:width .3s}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* навігація */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(250,246,246,.96);backdrop-filter:blur(6px);border-block:1px solid var(--line);padding-block:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.nav a:hover{border-color:var(--rose);color:var(--rose)}
+
+/* найближчий ефір */
+.next{padding-block:28px 8px}
+.live{background:var(--brown);color:var(--paper);border-radius:26px;padding:22px 20px;gap:12px}
+.live .when{font-size:28px;font-weight:900;line-height:1.1;text-transform:uppercase}
+.live .when span{color:#E8B4B5}
+.live p{color:var(--cream);font-size:15px}
+.live .topic{color:var(--paper);font-weight:700;font-size:17px;line-height:1.35}
+.live-badge{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--pink);color:#fff;padding:6px 12px;border-radius:999px}
+.countdown{display:flex;gap:8px}
+.countdown div{background:var(--brown-2);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
+.countdown b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.countdown span{font-size:11px;color:var(--cream);text-transform:uppercase;letter-spacing:.06em}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;padding:0 18px;font-weight:800;font-size:15px;text-decoration:none;text-align:center;border:0}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-pink{background:var(--pink);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--paper);border:2px solid rgba(250,246,246,.35)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row .btn{flex:1 1 220px}
+
+/* розклад */
+.schedule{padding-block:44px;gap:16px}
+.schedule > p{color:#4A403A;font-size:15px}
+.meet-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.meet{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:start}
+.meet.is-next{border:2px solid var(--rose);box-shadow:0 8px 24px rgba(168,90,92,.14)}
+.meet.is-past{opacity:.7}
+.date{border-radius:14px;background:var(--sand);text-align:center;padding:8px 0;line-height:1.1}
+.meet.is-next .date{background:var(--rose);color:#fff}
+.date b{display:block;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.date span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.date small{display:block;font-size:11px;font-weight:700;margin-top:2px;opacity:.8}
+.meet-body{min-width:0;display:flex;flex-direction:column;gap:6px}
+.meet-meta{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.meet-title{font-size:16px;font-weight:700;line-height:1.35}
+.meet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;border-radius:12px;padding:9px 14px;min-height:42px;text-decoration:none;border:0}
+.chip-rose{background:var(--rose);color:#fff}
+.chip-soft{background:var(--sand);color:var(--brown)}
+.chip-off{background:var(--sand);color:var(--muted);font-weight:600}
+.state{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;align-self:flex-start}
+.state-next{background:var(--rose);color:#fff}
+.state-past{background:var(--sand);color:var(--muted)}
+
+/* модулі */
+.module{padding-block:44px;gap:16px;border-top:1px solid var(--line)}
+.module.tint{background:var(--sand)}
+.mod-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mod-num{font-size:13px;font-weight:900;color:#fff;background:var(--olive);border-radius:10px;padding:4px 10px}
+.mod-num.dark{background:var(--brown)}
+.mod-count{font-size:13px;color:var(--muted);font-weight:600;margin-left:auto}
+.result{background:var(--olive);color:#fff;border-radius:18px;padding:14px 16px;font-size:15px}
+.lessons{display:flex;flex-direction:column;gap:10px}
+
+/* урок */
+.lesson{background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.tint .lesson{border-color:transparent}
+.lesson-head{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:16px 18px;cursor:pointer}
+.lesson-head:focus-visible{outline:3px solid var(--olive);outline-offset:-3px;border-radius:22px}
+.lesson-n{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--rose);background:var(--rose-soft);border-radius:8px;padding:3px 8px;white-space:nowrap}
+.lesson-t{flex:1;min-width:0}
+.lesson-t h3{font-size:17px}
+.lesson-t .meta{font-size:13px;color:var(--muted);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
+.done-dot{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.lesson.done .done-dot{background:var(--olive);border-color:var(--olive);color:#fff}
+.chev{flex:0 0 auto;transition:transform .2s;color:var(--muted)}
+.lesson.open .chev{transform:rotate(180deg)}
+.lesson-body{display:none;padding:0 18px 18px;gap:14px}
+.lesson.open .lesson-body{display:flex}
+.tabs{display:flex;gap:6px;background:var(--sand);border-radius:14px;padding:4px}
+.tab{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 8px;font-weight:700;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(64,52,36,.08)}
+.panel{display:none}
+.panel.active{display:block}
+.video{position:relative;aspect-ratio:16/9;border-radius:16px;background:var(--brown);color:var(--cream);display:grid;place-items:center;overflow:hidden}
+.video .play{width:68px;height:68px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff}
+.video .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;gap:8px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.notes{background:var(--paper);border-radius:16px;padding:16px;gap:10px}
+.notes ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.notes li{padding-left:20px;position:relative}
+.notes li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.file .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center;font-weight:900;font-size:12px}
+.file b{display:block;font-size:15px}
+.file span{font-size:13px;color:var(--muted)}
+.text-body{font-size:16px;line-height:1.65;display:flex;flex-direction:column;gap:12px;color:#3A322C}
+.text-body h4{margin:6px 0 0;font-size:17px;color:var(--ink)}
+.text-body .ph{border-radius:12px;padding:14px;color:var(--muted);font-size:14px}
+.hw{background:var(--olive-soft);border-radius:16px;padding:14px 16px;gap:6px}
+.hw-label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4E5838}
+.hw p{font-size:14px;line-height:1.5}
+.mark{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--olive);background:transparent;color:var(--olive);border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px;min-height:44px}
+.lesson.done .mark{background:var(--olive);color:#fff}
+.mod-meet{background:var(--paper);border:2px dashed var(--pink);border-radius:20px;padding:16px 18px;gap:8px}
+.tint .mod-meet{background:#fff}
+.mod-meet .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.mod-meet p{font-size:15px}
+.mod-meet button{all:unset;cursor:pointer;color:var(--rose);font-weight:700;font-size:15px}
+
+/* бонуси */
+.bonus{padding-block:44px;gap:14px;border-top:1px solid var(--line)}
+.bonus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.b-card{background:#fff;border-radius:20px;padding:16px;gap:8px;border:1px solid var(--line)}
+.b-card .n{font-size:24px;font-weight:900;color:var(--pink);line-height:1}
+.b-card p{font-size:14px;color:#4A403A}
+.b-card a{font-weight:800;font-size:14px;margin-top:auto}
+
+.help{padding-block:40px;gap:14px;background:var(--sand)}
+.help-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{flex:0 0 64px;height:64px;border-radius:50%;background:var(--olive);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px}
+.help-row > div{flex:1 1 220px;min-width:0}
+footer{padding-block:24px 40px;font-size:12px;color:var(--muted);text-align:center;gap:6px}
+
+/* анкета (модалка) */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(35,35,35,.55);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex}
+@media (min-width:600px){.modal{align-items:center}}
+.sheet{background:var(--paper);border-radius:24px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 20px;gap:14px}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{border:0;background:var(--sand);border-radius:50%;width:40px;height:40px;flex:0 0 auto;font-size:20px;line-height:1}
+.gf{background:#fff;border-radius:16px;border-top:8px solid var(--rose);padding:16px;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:700}
+.field label i{color:var(--rose);font-style:normal}
+.field input,.field textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.hint{font-size:12px;color:var(--muted)}
+.mock-note{font-size:13px;background:var(--rose-soft);color:#6E3335;border-radius:12px;padding:10px 12px}
+.sent{display:none;text-align:center;gap:8px;padding:12px 0}
+.sent.show{display:flex}
+
+.locked{position:relative;border-radius:22px;overflow:hidden}
+.locked .blur{filter:blur(6px);opacity:.75;pointer-events:none;user-select:none}
+.lock-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:rgba(250,246,246,.35)}
+.tint .lock-ov{background:rgba(240,232,224,.35)}
+.lock-ic{width:56px;height:56px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(64,52,36,.25)}
+.lock-ov b{font-size:17px;font-weight:800;background:#fff;border-radius:12px;padding:8px 14px;box-shadow:0 4px 16px rgba(64,52,36,.1)}
+.note-warn{background:#fff;border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font-size:14px;color:#4A403A}
+.cal{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;gap:10px}
+.cal-row{display:flex;flex-wrap:wrap;gap:8px}
+.cal-row .chip{flex:1 1 220px;justify-content:center}
+.zoom-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;gap:10px}
+.videos{display:flex;flex-direction:column;gap:12px}
+.vlabel{font-size:13px;font-weight:800;color:var(--rose);margin-bottom:6px}
+.ytlink{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.vnote{margin-top:10px;background:var(--paper);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55;color:#3A322C;display:flex;flex-direction:column;gap:8px}
+.vnote ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.vnote li{padding-left:20px;position:relative}
+.vnote li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.vh{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rose)}
+.vnote .warn{background:var(--rose-soft);border-radius:10px;padding:8px 12px;font-size:14px}
+.lnote{background:var(--olive-soft);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.lnote .vh{color:#4E5838}
+.video .play svg{width:28px;height:28px}
+
+.cover{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,4vw,24px);color:#fff;overflow:hidden;text-decoration:none;background:var(--cbg,var(--brown))}
+.cover:focus-visible{outline:3px solid var(--olive);outline-offset:-3px;border-radius:16px}
+.cover .paws{position:absolute;right:-8px;top:-4px;width:40%;height:auto;opacity:.13;color:#fff;pointer-events:none}
+.cover .c-top{display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.cover .c-pill{font-size:clamp(10px,2.4vw,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 10px}
+.cover .c-pill.hot{background:var(--pink);color:var(--ink)}
+.cover .c-title{position:relative;font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;font-size:clamp(20px,5.6vw,34px);max-width:78%;text-wrap:balance}
+.cover .c-title span{color:var(--cacc,#E8B4B5)}
+.cover .c-bot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.cover .c-by{font-size:clamp(11px,2.6vw,13px);font-weight:600;opacity:.85;line-height:1.3}
+.cover .c-play{flex:0 0 auto;width:clamp(48px,12vw,64px);height:clamp(48px,12vw,64px);border-radius:50%;background:#fff;color:var(--cbg,var(--brown));display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s}
+.cover:hover .c-play{transform:scale(1.07)}
+.cover .c-play svg{width:42%;height:42%;margin-left:6%}
+.sched2{padding-block:20px 8px}
+.sched{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sched summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.sched summary::-webkit-details-marker{display:none}
+.sched summary:focus-visible{outline:3px solid var(--olive);outline-offset:-3px;border-radius:20px}
+.s-ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--rose-soft);display:grid;place-items:center;font-size:18px}
+.s-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.s-t b{font-size:16px}
+.s-t span{font-size:13px;color:var(--muted)}
+.s-chev{flex:0 0 auto;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.sched[open] .s-chev{transform:rotate(-135deg);margin-bottom:-4px}
+.s-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.s-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row.is-past{opacity:.55}
+.row.is-next .r-date{color:var(--rose)}
+.r-date{font-weight:800;font-size:14px;line-height:1.2;font-variant-numeric:tabular-nums}
+.r-date small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+.r-t{font-size:14px;line-height:1.3;min-width:0}
+.r-t i{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);display:block}
+.r-a{display:flex;gap:6px}
+.mini{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;border-radius:10px;padding:7px 10px;min-height:36px;text-decoration:none;border:0;white-space:nowrap;font-family:inherit;cursor:pointer}
+.mini-rose{background:var(--rose);color:#fff}
+.mini-soft{background:var(--sand);color:var(--brown)}
+.s-note{font-size:12px;color:var(--muted)}
+@media (max-width:480px){.row{grid-template-columns:78px 1fr auto}.r-t{font-size:13px}}
+
+.bonuses{padding-block:0 22px;display:flex;flex-direction:column;gap:10px}
+.bon-h{font-size:15px;font-weight:800}
+.bn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bn{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);min-height:56px}
+a.bn:hover{border-color:var(--rose)}
+.bn-wide{grid-column:1/-1}
+.bn-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--rose-soft);color:var(--rose);display:grid;place-items:center}
+.bn-ic svg{width:18px;height:18px}
+.bn-t{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.bn-t b{font-size:13.5px;font-weight:700}
+.bn-t > span{font-size:12px;color:var(--muted)}
+.bn-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bn-links a{font-size:12.5px;font-weight:800;color:var(--rose);background:var(--rose-soft);border-radius:8px;padding:4px 10px;text-decoration:none}
+@media (min-width:640px){.bn-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+@keyframes hwpulse{0%{box-shadow:0 0 0 0 rgba(212,138,139,.75)}70%{box-shadow:0 0 0 14px rgba(212,138,139,0)}100%{box-shadow:0 0 0 0 rgba(212,138,139,0)}}
+@keyframes hwblink{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.hw-dot{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:#2AABEE;color:#fff;display:grid;place-items:center;animation:hwpulse 1.6s infinite,hwblink 1.6s infinite}
+.hw-dot svg{width:20px;height:20px;margin-left:-2px}
+.hw-fab{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:var(--brown);color:#fff;text-decoration:none;border-radius:999px;padding:6px 16px 6px 6px;font-weight:800;font-size:14px;box-shadow:0 10px 30px rgba(64,52,36,.35)}
+.hw-fab:hover{background:var(--rose)}
+.hw-banner{display:flex;align-items:center;gap:12px;margin:0 20px 16px;padding:12px 14px;background:#fff;border:2px solid #2AABEE;border-radius:18px;text-decoration:none;color:var(--ink)}
+.hw-bt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.hw-bt b{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.hw-bt span{font-size:13px;color:var(--muted)}
+.hw-go{flex:0 0 auto;font-weight:800;font-size:14px;color:#1A8BC9}
+@media (max-width:420px){.hw-go{display:none}.hw-fab .hw-lbl{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hw-dot{animation:hwpulse 2.4s infinite}}
+footer{padding-bottom:96px!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i,.chev{transition:none}}
+/* Комфортний пес: вертикальні відео */
+.video{aspect-ratio:9/16;width:100%;max-width:340px;margin:0 auto}
+.video video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.ytlink{display:block;text-align:center}
+.cover .c-title{font-size:clamp(22px,7vw,30px);max-width:100%}
+.cover .paws{width:55%}
+.cover.soon{cursor:default}
+.soon-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:var(--brown);font-weight:800;font-size:14px;border-radius:12px;padding:8px 14px;white-space:nowrap}
+.lesson-head .done-dot svg{width:14px;height:14px}
+.module > .file{margin-top:4px}
+.vlabel{text-align:center}
+.mark svg{flex:0 0 auto}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+h1,h2,.cover .c-title{font-family:'Oswald','Manrope',sans-serif;font-weight:700;letter-spacing:0}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.02}
+h2{font-size:clamp(28px,5.5vw,36px)}
+.video.wide{aspect-ratio:16/9;max-width:100%}
+.video.wide .cover .c-title{font-size:clamp(22px,5vw,36px);max-width:75%}
+.video.wide .cover .paws{width:28%}
+.lnote ol,.vnote ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px}
+.lnote ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+.lnote p,.vnote p{margin:0}
+.lnote .warn,.vnote .warn{background:#FCEFC7;border-radius:10px;padding:8px 12px;font-size:14px}
+.files{display:flex;flex-direction:column;gap:8px}
+.file:hover{border-color:var(--rose)}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{font-size:14px;font-weight:700;background:var(--rose-soft);color:var(--rose);border-radius:10px;padding:8px 12px;text-decoration:none}
+.about{display:flex;gap:14px;align-items:flex-start;background:var(--sand);border-radius:18px;padding:14px 16px}
+.about ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:#4A403A}
+.bonus-card{background:#fff;border-radius:22px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.bonus-card .bn-n{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--pink);color:var(--ink);border-radius:999px;padding:5px 12px}
+.bonus-card .vnote{margin-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="wrap hero stack">
+  <div class="brand"><span>Наталка Виноградська · кінологиня</span><span class="pill">Навчальна платформа</span></div>
+  <h1>Спокійна прогулянка<br><span class="h1-accent">без ривків та&nbsp;підбирання</span></h1>
+  <div class="hello stack">
+    <p style="font-size:18px;font-weight:800">Вітаю на&nbsp;курсі! Рада, що&nbsp;ви&nbsp;тут.</p>
+    <p style="font-size:15px;color:#4A403A">Тут зібрані всі уроки курсу з&nbsp;поясненнями до&nbsp;кожного відео, конспекти й&nbsp;бонуси. Вчимо собаку бути з&nbsp;вами на&nbsp;звʼязку на&nbsp;вулиці, йти без ривків, спокійно проходити повз подразники, прибігати на&nbsp;підклик і&nbsp;не&nbsp;підбирати з&nbsp;землі.</p>
+    <div class="steps">
+      <div><b>1</b>Проходьте уроки по&nbsp;порядку: кожен спирається на&nbsp;попередній</div>
+      <div><b>2</b>Урок займає 10–20&nbsp;хв, практика <b style="display:inline;font-size:inherit;color:var(--rose)">15–20&nbsp;хв</b> на&nbsp;прогулянці</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav wrap" aria-label="Розділи курсу" id="nav">
+  <a href="#pravyla">Про курс</a>
+</nav>
+
+<section id="pravyla" class="wrap module stack">
+  <div class="mod-head"><span class="mod-num dark">СТАРТ</span><span class="pill">Про курс</span></div>
+  <h2>Як влаштований<br><span style="color:var(--rose)">курс</span></h2>
+  <div class="lnote">
+    <span class="vh">Три модулі і&nbsp;бонуси</span>
+    <ol>
+      <li>Контакт і&nbsp;мотивація: уроки 1–3</li>
+      <li>Повідець і&nbsp;тригери: уроки 4–8</li>
+      <li>«До мене» і&nbsp;нічого з&nbsp;землі: уроки 9–12</li>
+    </ol>
+    <p>🎁 4 бонуси чекають вас наприкінці сторінки.</p>
+  </div>
+  <div class="about">
+    <span class="avatar" aria-hidden="true" style="flex:0 0 52px;height:52px;font-size:18px">НВ</span>
+    <div><b>Курс веде Наталка Виноградська, кінологиня</b>
+      <ul>
+        <li>понад 7 років досвіду і&nbsp;2000+ клієнтів</li>
+        <li>500+ студентів</li>
+        <li>5,5 років роботи в&nbsp;притулку для собак</li>
+        <li>консультує очно в&nbsp;Києві, Дніпрі, Харкові та&nbsp;онлайн</li>
+        <li>працює зі&nbsp;складними випадками: реактивні й&nbsp;агресивні собаки</li>
+      </ul>
+      <p style="font-size:14px;color:#4A403A;margin-top:6px">Наталка навчає без жорстоких методів і&nbsp;залякування, але&nbsp;й&nbsp;без вседозволеності.</p>
+    </div>
+  </div>
+</section>
+
+<div id="modules"></div>
+
+<section id="bonusy" class="wrap module stack">
+  <div class="mod-head"><span class="mod-num">🎁</span><span class="pill">Бонуси</span><span class="mod-count">4 бонуси</span></div>
+  <h2>Бонуси<br><span style="color:var(--rose)">до&nbsp;курсу</span></h2>
+  <div class="lessons" id="bonus-list"></div>
+</section>
+
+<section class="wrap help stack">
+  <div class="help-row">
+    <span class="avatar" aria-hidden="true">?</span>
+    <div><h3>Технічні питання</h3>
+    <p style="font-size:15px;color:#4A403A;margin-top:4px">Не&nbsp;відкривається урок чи&nbsp;відео? Напишіть у&nbsp;Telegram, допоможемо.</p></div>
+  </div>
+  <a class="btn btn-rose" data-tg href="#" target="_blank" rel="noopener">Написати з&nbsp;технічного питання</a>
+</section>
+
+<footer class="wrap stack">
+  <p>Наталка Виноградська · «Спокійна прогулянка без ривків та&nbsp;підбирання» · навчальна платформа</p>
+</footer>
+</div>
+<script>
+(function(){
+  /* ───────── НАЛАШТУВАННЯ ───────── */
+  var TG_TECH = 'https://t.me/kateryna_mogilevska';
+  var VIDEO_DIR = 'video/';
+  var FILE_DIR = 'files/';
+  /* Відео: tg — номер повідомлення в Telegram-каналі курсу, файл video/tg<номер>.mp4. wide:true — горизонтальне відео. */
+  var MODULES = [
+    {id:'kontakt', n:1, t:'Контакт і мотивація', h:['Контакт','і мотивація'], bg:'#22302A', acc:'#F2C14E',
+     res:'Собака бере їжу на вулиці, дивиться на вас і розуміє, що з вами цікаво.',
+     lessons:[
+      {n:1, t:'Чому собака не слухається на вулиці і де знайти час на тренування',
+       intro:[{p:'Вдома собака виконує команди, а на вулиці наче вас не чує? У цьому уроці Наталка пояснює, чому так стається, і показує, як вбудувати тренування в звичайні прогулянки, навіть коли часу обмаль.'},
+              {warn:'Подивіться цей урок першим: на ньому тримається весь курс.'}],
+       v:[{tg:4,dur:1189,wide:true,ct:['Чому не слухається','на вулиці']}]},
+      {n:2, t:'Харчова мотивація: чому не їсть на вулиці і як це змінити без голодування',
+       intro:[{p:'Вдома собака за шматочок готова на все, а на вулиці відвертається від їжі? Розбираємо пʼять причин і що робити з кожною:'},
+              {ul:['забагато смачненького вдома (так приблизно у 80% випадків)','собака не знає, що за їжу можна щось робити','замала відстань до тригерів','їжа як хабар, а не винагорода','собаці просто не смачно']}],
+       v:[{tg:5,dur:1714,wide:true,label:'Урок',ct:['Харчова','мотивація']},
+          {tg:7,dur:274,label:'Вправа. Гра, відео 1',ct:['Гра','на мотивацію'],note:[{p:'Гра вчить собаку, що за їжею з ваших рук цікаво бігати і її треба заслужити. Починайте вдома, потім переносьте на вулицю в тихе місце. Опис гри є в конспекті.'}]},
+          {tg:8,dur:216,label:'Вправа. Гра, відео 2',ct:['Гра','на вулиці'],note:[{p:'Продовження гри. Коли вдома все виходить, грайте в неї на прогулянці: так собака вчиться брати їжу й працювати за неї і на вулиці.'}]}],
+       files:[{f:'kharchova-motyvatsiya-konspekt.pdf',t:'Конспект уроку 2',s:'PDF, 12 сторінок: пʼять причин і що робити'}]},
+      {n:3, t:'Як стати для собаки цікавішим за все навколо',
+       intro:[{p:'Прогулянка — це компроміс: приблизно 80% того, що потрібно собаці, і 20% дисципліни для вашого комфорту. У цьому уроці:'},
+              {ul:['чому спершу ваші правила, а потім собачі бажання','правило дверей: ломишся — двері зачиняються, чекаєш — відчиняються','вправа «Очі» перед дверима квартири, підʼїзду і перед довгим повідком','чому голос — найпотужніший інструмент спілкування з собакою']}],
+       v:[{tg:9,dur:1701,wide:true,label:'Урок',ct:['Контакт','і прогулянка']},
+          {tg:11,dur:375,label:'Вправа «Очі»',ct:['Вправа','«Очі»'],note:[{h:'Вчимо собаку концентруватись на вас',ul:['Ведіть шматком від носа собаки до свого підборіддя. Щойно собака підняла погляд, похваліть, повільно опустіть шматок і погодуйте','Якщо собака відволікається, знову опустіть руку з їжею до її носа й підкажіть','Коли собака одразу піднімає на вас погляд, додайте команду']},
+            {h:'Ускладнюємо',p:'Команда, рука від собаки до підборіддя, потім ховаємо її за спину. Подивилася на вас: похваліть і погодуйте.'},
+            {h:'Коли це вийшло',p:'Команда, чекаємо погляду, хвалимо, годуємо.'},
+            {warn:'Якщо собака стрибає й вибиває їжу з рук, сховайте їжу за спину й переробіть. Не включайтеся емоційно, не говоріть із собакою й не сваріться.'}]},
+          {tg:12,dur:187,label:'Вправа «Сидіти» + «Очі»',ct:['Сидіти','+ очі'],note:[{h:'Посадіть собаку, після цього',ul:['Команда, рука від носа собаки до свого підборіддя, похваліть, віддайте їжу','Коли це вийшло: команда, рука до підборіддя, потім за спину. Подивилася на вас: похваліть і погодуйте','Коли і це вийшло: команда, чекаєте, поки собака подивиться на вас, хвалите й годуєте']}]}],
+       files:[{f:'kontakt-i-prohulianka-konspekt.pdf',t:'Конспект уроку 3',s:'PDF: контакт, структура прогулянки й амуніція до уроку 4'}]}
+     ]},
+    {id:'povidets', n:2, t:'Повідець і тригери', h:['Повідець','і тригери'], bg:'#3F6B4E', acc:'#F2C14E',
+     res:'Собака йде поруч без ривків, а повз собак, людей і велосипеди проходить спокійно.',
+     lessons:[
+      {n:4, t:'Яку амуніцію обрати і як правильно побудувати прогулянку',
+       intro:[{h:'🧭 Як побудувати прогулянку: спершу правила, потім свобода',ol:['Спокійний вихід з дому. Собака вилітає в двері? Зачиняйте їх. Стоїть і чекає? Відчиняйте й ідіть гуляти.','Вправа «Очі» перед дверима квартири, підʼїзду і перед довгим повідком.','«Сидіти» перед дверима.','Трохи пройтися поруч.','«Гуляй»: 15–20 хвилин чесного вільного часу.','Невелике заняття, до 10 хвилин.','Знову вільний час.']},
+              {p:'Усі ці навички спершу вчимо в простих умовах, і лише потім вимагаємо їх перед прогулянкою. Вже сьогодні можна ввести правило дверей.'},
+              {h:'🦮 Яку амуніцію обрати',ul:['Місто, підʼїзд, вузькі вулиці: короткий повідок 2–2,5 м і нашийник. У тісних місцях тримайте собаку біля нашийника.','Парк, ліс, поле: довгий повідок від 5 м і анатомічна шлейка.','Якщо собака тягне й реагує на подразники, поки що краще нашийник: він дає більше контролю.','Рулетка підходить лише собакам, яких ви контролюєте голосом. На період тренувань беріть звичайний повідок.','Між амуніцією і собакою мають пролазити один-два пальці, але не рука.']},
+              {p:'📄 Детально про прогулянку й амуніцію — у конспекті до уроку 3 (розділи 03 і 06). А чек-лист амуніції чекає вас у бонусах.'}],
+       v:[],
+       files:[{f:'kontakt-i-prohulianka-konspekt.pdf',t:'Конспект уроку 3',s:'Розділи 03 «Як побудувати прогулянку» і 06 «Амуніція»'},{f:'Chek-lyst-amunitsiyi.pdf',t:'Бонус 2. Чек-лист амуніції',s:'Що купити і чого не брати'}]},
+      {n:5, t:'«Поруч» поетапно: від смаколика до навички без їжі',
+       intro:[{h:'Загальні правила «поруч»',ul:['Повідок короткий і розслаблений, собаку не тягнемо','Руку вперед чи назад не заводимо','Їжу з землі підбирати не даємо','Після вправи відпускаємо командою «гуляй»']}],
+       v:[{tg:14,dur:132,label:'Крок 1',ct:['«Поруч»','крок 1'],note:[{ul:['Їжа до носа','Ведемо собаку за рукою біля себе','Рука притиснута до тіла, долоня на рівні собаки','Собака весь час викусує з руки','Хвалимо голосом, годуємо в русі']}]},
+          {tg:15,dur:252,label:'Крок 2',ct:['«Поруч»','крок 2'],note:[{ul:['Називаємо команду й заводимо в положення','Ведемо собаку за рукою, далі на пару секунд піднімаємо руку на рівень талії й активно хвалимо, потім опускаємо','Поступово збільшуємо тривалість руху з піднятою рукою','Якщо собака відволікається, опускаємо руку й підказуємо їжею','Рухаємося з різною швидкістю','Якщо собака відволікається, притримуємо повідком і робимо зауваження голосом']}]},
+          {tg:16,dur:325,label:'Крок 3',ct:['«Поруч»','крок 3'],note:[{ul:['Називаємо команду, заводимо собаку до ноги за шматок, трохи ведемо за рукою, потім руку ховаємо в кишеню','Якщо собака відволікається, ведемо за собою повідком; щойно включилася в роботу, хвалимо','Коли виходить добре, руку тримаємо природно вздовж тіла, а не в кишені','Якщо собака тягне вперед, робимо розворот','Якщо задкує, легенько стимулюємо повідком','Коли після зауваження собака включається в роботу, хвалимо']}]},
+          {tg:17,dur:382,label:'Крок 4: без їжі',ct:['«Поруч»','без їжі'],note:[{ul:['Заводимо в позицію рукою без їжі й одразу годуємо','Під час руху збільшуємо інтервали між годуванням і похвалою','Коли добре виходить, переходимо до «заохочення свободою»: собака проходить певну відстань поруч без їжі, а потім ви кажете «гуляй» і відпускаєте її погуляти чи погратися з друзями']}]},
+          {tg:18,dur:453,label:'Робота над провислим повідком',ct:['Провислий','повідок'],note:[{ul:['Не натягуйте повідок, якщо собака йде за вами, і не піднімайте руку: рука з повідком розслаблена, лікоть не згинаємо','Рандомно робіть розвороти від собаки. Якщо не тягне, розвороти мʼякі: хваліть, коли собака йде за вами, і годуйте біля себе','Якщо тягне, різко змінюйте напрямок. Щойно собака пішла за вами, розслабте повідок, похваліть і погодуйте біля себе','Спершу тренуйтеся в спокійних умовах без подразників']}]},
+          {tg:19,dur:91,label:'Якщо рух поруч дається важко',ct:['Якщо','важко'],note:[{p:'Робіть цю вправу, якщо в собаки не виходить перший крок «поруч», а також у складних умовах, щоб допомогти собаці.'},{ul:['Рухаємося спиною вперед і годуємо собаку з руки','Руку тримаємо притиснутою до тіла, кисть на рівні собаки','Коли собака впевнено йде за рукою, переходимо до першого кроку «поруч»']}]},
+          {tg:20,dur:53,label:'Як НЕ треба робити',ct:['Як НЕ','треба'],note:[{warn:'Велика помилка: коли собака вибігає вперед, зупинятися, чекати, поки вона повернеться до вас, і тоді годувати. Так собака вчиться бігати туди-сюди замість того, щоб спокійно йти поруч.'}]}]},
+      {n:6, t:'Коли собака йде біля ноги, а коли можна вільно',
+       intro:[{p:'Собака не мусить весь час йти біля ноги, але має вміти ходити поруч за командою. Наприклад: з підʼїзду й території ЖК виходите на «поруч», у парку собака гуляє вільно, до магазину знову заходите поруч, а потім знову даєте вільний час.'},
+              {p:'Більшу частину прогулянки собака рухається вільно, тож повідок має бути такої довжини, щоб вона могла досліджувати. У відео: як користуватися повідком у режимі вільної прогулянки, щоб не навчити собаку тягнути.'}],
+       v:[{tg:21,dur:264,ct:['Вільна','прогулянка'],note:[{warn:'Використовуйте повідок від 5 метрів, але стежте за безпекою і середовищем довкола. У місті повідок має бути коротшим, а собака біля вас.'}]}]},
+      {n:7, t:'Спокійно повз собак, людей, дітей і велосипеди',
+       intro:[{p:'Часта причина реакцій на прогулянці — замала відстань до тригерів. Тому вчимо собаку перемикатися з подразника на вас, починаючи з дистанції, на якій вона ще може думати. У цьому уроці три відео.'}],
+       v:[{tg:22,dur:218,label:'Відео 1. Вправа «Шукай»',ct:['Вправа','«Шукай»'],note:[{ul:['Купіть пошуковий килимок (Instagram chill_mpet або k9shop.com.ua)','Команда, показати собаці жменьку їжі, кинути на килимок','Спершу тренуйтесь вдома з домашніми подразниками, потім на траві']},{p:'Цю вправу використовуємо і для подразників на вулиці, і для домашніх (звуки за дверима, гавкіт собак за вікном).'}]},
+          {tg:23,dur:349,label:'Відео 2. «Шукай» на фоні подразника',ct:['«Шукай»','з подразником'],note:[{ul:['Легкий подразник: собака на відстані, гості в іншій кімнаті, запис дзвінка чи гавкоту собак','Команда, показати їжу, кинути їжу перед собакою','Поступово зменшуємо дистанцію до подразника або збільшуємо його силу (реальний дзвінок, гавкіт тощо)','Обовʼязково контролюйте собаку повідком']},{warn:'Подразник має бути такої сили, за якої собака без проблем перемикається на пошук.'}]},
+          {tg:24,dur:813,label:'Відео 3. Сигнал «йес»',ct:['Сигнал','«йес»'],note:[{h:'Вчимо собаку ігнорувати подразники: на «йес» собака біжить до вас'},{ul:['1 етап: «йес» і рука назад. Повторюємо, доки собака на «йес» автоматично не бігтиме до вас','2 етап: короткий повідок, тримаємо собаку біля себе. Чекаємо погляду, «йес»','3 етап: короткий повідок, чекаємо погляду, імʼя, «йес»','4 етап: кличемо собаку, «йес». На довгому повідку чекаємо, коли собака на щось відволікається, кличемо по імені, «йес». Якщо ігнорує: короткий повідок, відходимо назад і тягнемо повідок на себе']},{h:'Важливо',ul:['Дистанція до подразника така, на якій собака може перемкнутись','Коли собака біжить до вас, хваліть голосом','При сильних тригерах додайте пошук шматочків, коли собака підбігла']}]}]},
+      {n:8, t:'Що робити в моменті, коли собака вже реагує, і «сидіти» з витримкою',
+       v:[{tg:25,dur:125,label:'Відео 1. Як заспокоїти собаку',ct:['Як','заспокоїти'],note:[{h:'Коли собака ігнорує команди та бурхливо реагує на подразники'},{h:'Важливо',ul:['Собака має добре знати команду «сидіти»','На собаці має бути нашийник, не шлейка','Один крок і садимо','Не говоримо з собакою, впевнено ведемо за собою, кажемо лише «пішли» й «сидіти»','Якщо собака пручається, продовжуємо рух від подразника','Спершу гарантуємо собаці безпеку, а потім ведемо за собою. Саме тому посередині відео я призупинила зйомку, щоб відігнати безповідочника','Садимо собаку командою і повідком, без їжі','Їжу пропонуємо тільки тоді, коли собака сама виконує команду без фізичного впливу й дивиться на вас','Після цього можна перемкнути на команду «шукай»']}]},
+          {tg:26,dur:101,label:'Відео 2. «Очі» при подразниках',ct:['«Очі»','при подразниках'],note:[{h:'Як діяти, якщо собака команду знає, але сильно відволікається',ul:['Стати перед собакою, закрити собою подразник','Підказати їжею від носа собаки собі до підборіддя','Якщо собака не реагує, підсмикуємо повідок на себе']}]},
+          {tg:27,dur:312,label:'Відео 3. Собака ігнорує: що робити',ct:['Собака','ігнорує'],note:[{ul:['Варіант 1. Короткий повідок, нікуди не пускаємо, не даємо нюхати й ходити. Чекаємо погляду. Щойно собака подивилася, сигнал «йес»','Варіант 2. Якщо це не працює: крок від собаки, зупинка, чекаємо погляду. Так само короткий повідок. Щойно подивилася, «йес»','Варіант 3. Якщо і це не працює: на короткому повідку ведемо собаку за собою, рухаючись від неї. Коли подивилася на вас, «йес»']},{h:'Що далі',p:'Повторіть кілька разів варіант, який працює для вас. Потім один підхід вправи, яку планували (підклик, «сидіти», «очі»), і відпускаєте собаку сигналом «гуляй». Ці вправи можна робити й на початку прогулянки.'},{warn:'Для відпрацювання вправ раджу нашийник і короткий повідок, НЕ рулетку.'}]},
+          {tg:28,dur:304,label:'Відео 4. «Сидіти» з витримкою, крок 1',ct:['«Сидіти»','крок 1'],note:[{ul:['Голосова команда, наведення їжею, легкий натяг повідка догори','Щойно сів, розслабити повідок і видати їжу','З самого початку вводимо дисципліну: якщо собака пішла з положення до команди «гуляй», повертаємо назад повідком. Після повернення в позицію одразу не годувати, трохи почекати, а тоді видати смаколик','Хвалити собаку дуже спокійно, не гладити: це може викликати зайве збудження']}]},
+          {tg:29,dur:116,label:'Відео 5. «Сидіти», крок 2',ct:['«Сидіти»','за жестом'],note:[{ul:['Наведення їжею замінюємо на жест','Видаємо різну кількість смаколиків, щоб собаці було вигідно лишатись сидіти','Якщо собака не сідає за жестом, підкажіть повідком. Якщо їй все одно важко, спростіть умови або поверніться на попередній етап з наведенням їжею']}]},
+          {tg:30,dur:238,label:'Відео 6. «Сидіти», крок 3: витримка',ct:['«Сидіти»','витримка'],note:[{ul:['Посадити собаку','Годувати з різними проміжками, поки собака сидить','Крок назад / вбік / вперед, повернутись, погодувати собаку','Збільшувати тривалість виконання, відходити на різну відстань','Ускладнювати місце для тренування','Собака може встати лише за командою «гуляй»']}]}]}
+     ]},
+    {id:'do-mene', n:3, t:'«До мене» і нічого з землі', h:['«До мене»','і нічого з землі'], bg:'#5A4636', acc:'#F2C14E',
+     res:'Собака прибігає на підклик без хабарів і не підбирає їжу з землі.',
+     lessons:[
+      {n:9, t:'«До мене» крок за кроком',
+       intro:[{h:'Загальні правила',ul:['Повідок розслаблений, собаку до себе не тягнемо','Починаємо з простих умов без подразників','Хвалимо голосом, коли собака до вас біжить','Команду називаємо один раз','Коли кличемо, рухаємось від собаки','З третього відео вводимо команду «гуляй» після того, як собака підбігла']},
+              {h:'Етапи ускладнень',p:'Вдома → вдома з подразниками (тварини, діти, пилосос, їжа, ваш рух) → на вулиці в тихому місці → на вулиці на фоні тригерів → безпосередньо біля собак чи людей.'}],
+       v:[{tg:31,dur:135,label:'Відео 1. Крок 1',ct:['«До мене»','крок 1'],note:[{ul:['Короткий повідок','Їжа до носа','Відбігаємо назад','Як тільки собака підбігла, годуємо максимально близько до себе']}]},
+          {tg:32,dur:140,label:'Відео 2. Крок 2',ct:['«До мене»','крок 2'],note:[{ul:['Короткий повідок','За їжею не ведемо, рука з їжею біля вас','Відбігаємо назад','Годуємо максимально близько біля себе','Над собакою не нависаємо']}]},
+          {tg:33,dur:253,label:'Відео 3. Крок 3',ct:['«До мене»','крок 3'],note:[{ul:['Дозволяємо відволікатись','Довгий повідок','Спершу кличемо, і тільки коли собака до вас підбігає, дістаємо їжу','Можна підбадьорити голосом, але команду називаємо один раз','Вводимо провокації: їжа, інші собаки на відстані, люди']}]},
+          {tg:34,dur:216,label:'Відео 4. Крок 4',ct:['«До мене»','крок 4'],note:[{ul:['Повідок від 5 метрів, або кидаємо повідок на землю (у безпечних місцях, на загороджених ділянках)','Якщо собака рухається повільно чи неохоче, беремо за повідок і переробляємо','Заохочуємо тільки вдалі спроби']}]},
+          {tg:35,dur:270,label:'Відео 5. Крок 5',ct:['«До мене»','крок 5'],note:[{ul:['Додаємо стимуляцію повідком','Показуємо смаколик, відбігаємо назад, робимо посмикування, активно хвалимо собаку','Потім додаємо стимуляцію, коли собака рухається повільно або відволікається','Поступово прибираємо стимуляцію і використовуємо її лише в критичних випадках, коли собака не реагує']}]},
+          {tg:36,dur:151,label:'Відео 6. Якщо собака не реагує',ct:['Якщо','не реагує'],note:[{ul:['Максимально спрощуємо умови та підказуємо їжею','Якщо продовжує вас ігнорувати, тримаємо на дуже короткому повідку, нікуди не пускаємо, не даємо нюхати землю. Коли собака нарешті на вас подивиться, відбігаємо назад і кличемо до себе (як на першому етапі)','Опісля кажемо «гуляй» і відпускаємо займатись своїми справами']}]}]},
+      {n:10, t:'Слухається без хабарів їжею: гра, яка підвищує бажання бігти до вас',
+       intro:[{p:'Часта помилка: їжа стає хабарем, а не винагородою. Якщо команда починається з руки в сумці, собака знає не «сидіти», а «людина лізе в кишеню — треба щось зробити, щоб отримати їжу». Рано чи пізно вона починає торгуватися.'},
+              {h:'Що робити',ul:['На перших етапах пояснюємо собаці за допомогою їжі, чого ми від неї хочемо','Далі правило: спершу команда, потім рука в кишеню. Шматочок не анонсується заздалегідь, він зʼявляється після того, як собака виконала навичку','Якщо собака «не може, не розуміє», тримаємо її біля себе на повідку й продовжуємо наполягати']},
+              {h:'🎯 Гра в інтригу',p:'Покажіть собаці шматочок їжі й почніть від неї тікати, ніби це ваша їжа і ви не хочете ділитися. У собаки зʼявляється природний інтерес бігти за вами.'},
+              {ul:['Граємо, коли собака голодна, а не після годування','У період активності, коли вона весела, а не сонна','Якщо вдома собаці подобається, за пару днів переносимо гру на вулицю: спершу прості умови, потім ускладнюємо']},
+              {p:'Як поєднати це з підкликом, дивіться в уроці 9 (відео 3–5) і в уроці 7 (відео 3, сигнал «йес»). Детальніше про їжу як винагороду в конспекті уроку 2.'}],
+       v:[], links:[{href:'#l9',t:'Урок 9. «До мене» крок за кроком'},{href:'#l7',t:'Урок 7. Сигнал «йес»'}],
+       files:[{f:'kharchova-motyvatsiya-konspekt.pdf',t:'Конспект уроку 2',s:'Причина 4: їжа як хабар, а не винагорода'}]},
+      {n:11, t:'Чому собака підбирає з землі: неочевидна причина',
+       intro:[{p:'Собаки — хижаки і збирачі: вовки стали собаками, бо ходили за людьми й підбирали недоїдки. Сьогодні собаці насипають їжу в миску, і вона не знає, що за їжу можна щось робити. Тож усе цікаве шукає на землі.'}],
+       v:[{tg:38,dur:732,ct:['Непідбір','з землі'],note:[{h:'Етап 1',ul:['Покладіть перед собакою провокацію: великий шматок','Тримайте собаку на короткому повідку','Собака тягнеться до їжі: мовчки чекаємо, коли перестане тягнутись і подивиться на вас або відвернеться','У цей момент «йес», відбігти назад і погодувати (як в уроці 7)','Смаколик у руці має бути смачнішим за провокацію. Повторити багато разів']},{h:'Етап 2',ul:['Розкладайте провокації в різних місцях і чітко памʼятайте, де вони','Контролюйте довжину повідка, щоб собака не схопила їжу','Різна їжа на різних локаціях','Вводимо негативну реакцію, коли собака тягнеться до їжі. Перестала тягнутись — хвалимо, «йес»']}]}]},
+      {n:12, t:'Самоконтроль біля їжі + як привчити до намордника',
+       v:[{tg:39,dur:421,label:'Самоконтроль біля їжі',ct:['Команди','на фоні їжі'],note:[{h:'Команди на фоні їжі',p:'Це продовження вправи на непідбір з уроку 11:'},{ul:['Водіть собаку за собою на повідку; коли собака слідує за вами, хваліть і годуйте','Рух «поруч» на фоні їжі','«Сидіти» на їжі, можна додатково підкидати шматки собаці під лапи','«До мене», коли собака зацікавилася їжею']}]},
+          {soon:true,label:'Як привчити до намордника',ct:['Привчаємо','до намордника']}]}
+     ]}
+  ];
+  var BONUSES = [
+    {n:1, t:'Собака кинулась: що робити в перші секунди', v:{tg:25,dur:125,ct:['Собака','кинулась']},
+     note:[{h:'Коротка шпаргалка, якщо собака вже реагує на подразник',ol:['Мовчки й впевнено: «пішли» і крок від подразника','Один крок і «сидіти»: командою і повідком, без їжі','Якщо пручається, продовжуйте рух від подразника','Спершу безпека: не ведіть собаку, поки її нюхає чи переслідує інший пес','Сіла сама й дивиться на вас: тоді їжа, а далі «шукай»']},{p:'Детальний розбір цієї теми в уроці 8.'}]},
+    {n:2, t:'Чек-лист амуніції: що купити і чого не брати', file:{f:'Chek-lyst-amunitsiyi.pdf',t:'Чек-лист амуніції',s:'PDF'},
+     note:[{p:'Нашийник, шлейка, повідки і те, що треба взяти з собою на прогулянку. Збережіть файл і звіряйтеся перед покупкою.'}]},
+    {n:3, t:'Трекер «21 прогулянка»', file:{f:'Treker-21-progulyanka.pdf',t:'Трекер «21 прогулянка»',s:'PDF'},
+     note:[{p:'21 картка на три тижні: що тренували, як пройшла прогулянка і наскільки спокійною була собака (від 1 до 5). Роздрукуйте або відмічайте в телефоні після кожної прогулянки, і ви побачите прогрес.'}]},
+    {n:4, t:'Гайд по пошукових іграх на прогулянці', link:{href:'https://mogilevskakateryna-lgtm.github.io/zlyakavsia/poshukovi-igry/',t:'Відкрити гайд'},
+     note:[{p:'Пошукові ігри допомагають собаці спокійно витратити енергію і перемикатися з подразників. В гайді ідеї ігор, гризунці й лизалки.'}]}
+  ];
+  /* ───────── кінець налаштувань ───────── */
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nb(s){return esc(s).replace(/ (\S{1,3}) /g,' $1&nbsp;');}
+  function PAW(x,y,r){return '<g transform="translate('+x+' '+y+') rotate('+r+')"><ellipse cx="0" cy="8" rx="9" ry="7.5"/><circle cx="-9" cy="-4" r="3.6"/><circle cx="-3.2" cy="-9" r="3.6"/><circle cx="3.2" cy="-9" r="3.6"/><circle cx="9" cy="-4" r="3.6"/></g>';}
+  var I={play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    chev:'<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    pdf:'<span class="ic">PDF</span>'};
+  function mins(s){var m=Math.floor(s/60),r=Math.round(s%60);return m?(m+' хв'+(r>=30&&m<3?' '+r+' с':'')):(r+' с');}
+
+  document.querySelectorAll('[data-tg]').forEach(function(a){a.href=TG_TECH});
+
+  function videoBlock(o){
+    var v=o.v, src=v.soon?'':VIDEO_DIR+'tg'+v.tg+'.mp4';
+    var inner='<svg class="paws" viewBox="0 0 120 100" fill="currentColor" aria-hidden="true">'+PAW(20,60,0)+PAW(55,30,15)+PAW(92,8,30)+'</svg>'+
+      '<span class="c-top"><span class="c-pill hot">'+esc(o.num)+'</span>'+(v.dur?'<span class="c-pill">'+esc(mins(v.dur))+'</span>':'')+'</span>'+
+      '<span class="c-title">'+esc(v.ct[0])+'<br><span>'+esc(v.ct[1])+'</span></span>'+
+      '<span class="c-bot"><span class="c-by">Наталка Виноградська<br>«Спокійна прогулянка»</span><span class="c-play">'+I.play+'</span></span>';
+    var style=' style="--cbg:'+o.bg+';--cacc:'+o.acc+'"';
+    var player=v.soon?'<div class="cover soon"'+style+'>'+inner+'<span class="soon-t">Відео скоро зʼявиться</span></div>'
+      :'<button class="cover" data-src="'+esc(src)+'"'+style+' aria-label="Відтворити: '+esc(o.title)+'">'+inner+'</button>';
+    return '<div class="video'+(v.wide?' wide':'')+'">'+player+'</div>';
+  }
+  document.addEventListener('click',function(e){
+    var cv=e.target.closest('button.cover'); if(!cv)return;
+    var f=document.createElement('video');
+    f.src=cv.dataset.src;f.controls=true;f.autoplay=true;f.playsInline=true;f.preload='auto';
+    f.setAttribute('controlsList','nodownload');
+    cv.replaceWith(f);
+  });
+
+  function blocks(n,cls){
+    if(!n||!n.length)return '';
+    return '<div class="'+cls+'">'+n.map(function(b){
+      return (b.h?'<span class="vh">'+esc(b.h)+'</span>':'')+(b.p?'<p>'+nb(b.p)+'</p>':'')+
+        (b.ul?'<ul>'+b.ul.map(function(x){return '<li>'+nb(x)+'</li>'}).join('')+'</ul>':'')+
+        (b.ol?'<ol>'+b.ol.map(function(x){return '<li>'+nb(x)+'</li>'}).join('')+'</ol>':'')+
+        (b.warn?'<p class="warn">❗ '+nb(b.warn)+'</p>':'');
+    }).join('')+'</div>';
+  }
+  function fileLink(f){return '<a class="file" href="'+FILE_DIR+esc(f.f)+'" target="_blank" rel="noopener">'+I.pdf+'<span><b>'+esc(f.t)+'</b><span>'+esc(f.s)+'</span></span></a>';}
+
+  var nav=document.getElementById('nav'), out='';
+  MODULES.forEach(function(m,mi){
+    nav.insertAdjacentHTML('beforeend','<a href="#'+m.id+'">'+m.n+' · '+esc(m.t)+'</a>');
+    var ls=m.lessons.map(function(l){
+      var id='l'+l.n, real=l.v.filter(function(v){return !v.soon}), sum=real.reduce(function(a,v){return a+v.dur},0);
+      var vids=l.v.length?'<div class="videos">'+l.v.map(function(v,vi){
+        var label=v.label||'';
+        return '<div>'+(label&&l.v.length>1?'<div class="vlabel">'+esc(label)+'</div>':'')+
+          videoBlock({v:v,num:'Урок '+l.n,bg:m.bg,acc:m.acc,title:'Урок '+l.n+(label?' · '+label:'')})+blocks(v.note,'vnote')+'</div>';
+      }).join('')+'</div>':'';
+      var meta=real.length?('▶ '+(real.length>1?real.length+' відео · ':'Відео · ')+mins(sum)):'Текстовий урок';
+      if(l.files&&l.files.length) meta+=' · 📄 '+(l.files.length>1?l.files.length+' PDF':'PDF');
+      return '<article class="lesson" id="'+id+'">'+
+        '<button class="lesson-head" aria-expanded="false" aria-controls="'+id+'-b">'+
+          '<span class="lesson-t"><span class="lesson-n">Урок '+l.n+'</span><h3 style="margin-top:6px">'+nb(l.t)+'</h3><span class="meta"><span>'+meta+'</span></span></span>'+I.chev+
+        '</button><div class="lesson-body stack" id="'+id+'-b">'+blocks(l.intro,'lnote')+vids+
+        (l.files?'<div class="files">'+l.files.map(fileLink).join('')+'</div>':'')+
+        (l.links?'<div class="jump">'+l.links.map(function(a){return '<a href="'+a.href+'" data-open>'+esc(a.t)+' →</a>'}).join('')+'</div>':'')+
+        '</div></article>';
+    }).join('');
+    var tint=mi%2===0?' tint':'';
+    var first=m.lessons[0].n,last=m.lessons[m.lessons.length-1].n;
+    out+='<section id="'+m.id+'" class="wrap module'+tint+' stack">'+
+      '<div class="mod-head"><span class="mod-num'+(mi%2?' dark':'')+'">'+m.n+'</span><span class="pill"'+(tint?' style="background:#fff"':'')+'>Модуль '+m.n+'</span><span class="mod-count">Уроки '+first+'–'+last+'</span></div>'+
+      '<h2>'+esc(m.h[0])+'<br><span style="color:var(--rose)">'+esc(m.h[1])+'</span></h2>'+
+      '<p class="result"><b>Результат: '+nb(m.res.charAt(0).toLowerCase()+m.res.slice(1))+'</b></p>'+
+      '<div class="lessons">'+ls+'</div></section>';
+  });
+  nav.insertAdjacentHTML('beforeend','<a href="#bonusy">🎁 Бонуси</a>');
+  document.getElementById('modules').innerHTML=out;
+
+  document.getElementById('bonus-list').innerHTML=BONUSES.map(function(b){
+    return '<div class="bonus-card" id="b'+b.n+'"><span class="bn-n">Бонус '+b.n+'</span><h3>'+nb(b.t)+'</h3>'+
+      (b.v?videoBlock({v:b.v,num:'Бонус '+b.n,bg:'#22302A',acc:'#F2C14E',title:'Бонус '+b.n}):'')+
+      blocks(b.note,'vnote')+(b.file?fileLink(b.file):'')+
+      (b.link?'<a class="btn btn-rose" href="'+esc(b.link.href)+'" target="_blank" rel="noopener">'+esc(b.link.t)+' ↗</a>':'')+'</div>';
+  }).join('');
+
+  function openLesson(a){a.classList.add('open');a.querySelector('.lesson-head').setAttribute('aria-expanded','true');}
+  document.addEventListener('click',function(e){
+    var h=e.target.closest('.lesson-head');
+    if(h){var a=h.parentNode;a.classList.toggle('open');h.setAttribute('aria-expanded',a.classList.contains('open'));return;}
+    var j=e.target.closest('a[data-open]');
+    if(j){var t=document.querySelector(j.getAttribute('href'));if(t)openLesson(t);}
+  });
+  if(/^#l\d+$/.test(location.hash)){var t=document.querySelector(location.hash);if(t)openLesson(t);}
+})();
+</script>
+</body>
+</html>
